@@ -32,9 +32,4 @@
             </property>
         </properties>
     </rule>
-
-    <!-- special settings for tests and bootstrap -->
-    <rule ref="PSR1.Files.SideEffects">
-        <exclude-pattern>*/bootstrap.php</exclude-pattern>
-    </rule>
 </ruleset>
