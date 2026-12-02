@@ -16,6 +16,13 @@ use PhpParser\Node\Expr\FuncCall;
 use PhpParser\Node\Expr\Instanceof_;
 use PhpParser\Node\Name;
 use PHPStan\Analyser\Scope;
+use PHPStan\Node\Expr\TypeExpr;
+use PHPStan\Type\Generic\GenericObjectType;
+use PHPStan\Type\IntersectionType;
+use PHPStan\Type\ObjectType;
+use PHPStan\Type\Type;
+use PHPStan\Type\TypeTraverser;
+use PHPStan\Type\UnionType;
 use function array_key_exists;
 use function ltrim;
 
@@ -36,6 +43,25 @@ final class AssertMethodExpressionResolversProvider
      * @var array<string, int>|NULL
      */
     private static ?array $requiredArgumentCounts = null;
+
+    /**
+     * instanceof checks only the runtime class of the object, not enum cases or generic type arguments.
+     */
+    private static function toInstanceofClassType(Type $type): Type
+    {
+        return TypeTraverser::map($type, static function (Type $type, callable $traverse): Type {
+            if ($type instanceof UnionType || $type instanceof IntersectionType) {
+                return $traverse($type);
+            }
+
+            $classNames = $type->getObjectClassNames();
+            if (count($classNames) === 1 && ($type->isEnum()->yes() || $type instanceof GenericObjectType)) {
+                return new ObjectType($classNames[0]);
+            }
+
+            return $type;
+        });
+    }
 
     /**
      * @return array<string, \Closure(Scope $scope, Arg $value): Expr|\Closure(Scope $scope, Arg $value1, Arg $value2): ?Expr>
@@ -87,7 +113,12 @@ final class AssertMethodExpressionResolversProvider
                     $value2->value,
                 ),
                 'type' => function (Scope $scope, Arg $typeArg, Arg $valueArg): ?Expr {
-                    $constantStrings = $scope->getType($typeArg->value)->getConstantStrings();
+                    $typeArgType = $scope->getType($typeArg->value);
+                    if ($typeArgType->isObject()->yes()) {
+                        return new Instanceof_($valueArg->value, new TypeExpr(self::toInstanceofClassType($typeArgType)));
+                    }
+
+                    $constantStrings = $typeArgType->getConstantStrings();
                     if (count($constantStrings) === 0) {
                         return null;
                     }
