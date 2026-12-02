@@ -48,6 +48,15 @@ This extension specifies types of values passed to:
 * `Assert::hasKey()`
 * `Assert::hasNotKey()`
 
+It also specifies the type of `$this` inside the closure passed to `Assert::with()`, so that accessing private and protected members of the given object is not reported as an error:
+
+```php
+Assert::with($object, function (): void {
+	// phpstan knows that $this is $object here
+	Assert::same(42, $this->privateProperty);
+});
+```
+
 
 ## Installation
 
