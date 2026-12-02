@@ -141,6 +141,90 @@ class Foo
         assertType(self::class, $b);
     }
 
+    public function testTypeWithObject(
+        \stdClass $object,
+        self|\stdClass $union,
+        mixed $a,
+        mixed $b,
+    ): void
+    {
+        Assert::type($object, $a);
+        assertType('stdClass', $a);
+
+        Assert::type($union, $b);
+        assertType('NepadaTests\\PHPStan\\Type\\NetteTester\\Fixtures\\Foo|stdClass', $b);
+    }
+
+    /**
+     * @param \stdClass|'int' $type
+     */
+    public function testTypeWithObjectOrString(
+        \stdClass|string $type,
+        mixed $a,
+    ): void
+    {
+        Assert::type($type, $a);
+        assertType('mixed', $a);
+    }
+
+    /**
+     * @template T of \Countable
+     * @param T $template
+     */
+    public function testTypeWithObjectVariants(
+        \Countable $interface,
+        object $object,
+        \Countable $template,
+        \Countable&\Traversable $intersection,
+        mixed $a,
+        mixed $b,
+        mixed $c,
+        mixed $d,
+        mixed $e,
+        int|\stdClass $f,
+        mixed $g,
+    ): void
+    {
+        Assert::type($interface, $a);
+        assertType('Countable', $a);
+
+        Assert::type($object, $b);
+        assertType('object', $b);
+
+        Assert::type($this, $c);
+        assertType('$this(NepadaTests\\PHPStan\\Type\\NetteTester\\Fixtures\\Foo)', $c);
+
+        Assert::type($template, $d);
+        assertType('T of Countable (method NepadaTests\\PHPStan\\Type\\NetteTester\\Fixtures\\Foo::testTypeWithObjectVariants(), argument)', $d);
+
+        Assert::type($intersection, $e);
+        assertType('Countable&Traversable', $e);
+
+        Assert::type(new \stdClass(), $f);
+        assertType('stdClass', $f);
+
+        Assert::type(value: $g, type: $interface);
+        assertType('Countable', $g);
+    }
+
+    /**
+     * @param \ArrayObject<int, string> $type
+     * @param \ArrayObject<int, int> $a
+     */
+    public function testTypeWithGenericObject(
+        \ArrayObject $type,
+        \ArrayObject $a,
+        mixed $b,
+    ): void
+    {
+        // instanceof does not check generic type arguments
+        Assert::type($type, $a);
+        assertType('ArrayObject<int, int>', $a);
+
+        Assert::type($type, $b);
+        assertType('ArrayObject', $b);
+    }
+
     public function testTypeWithEmptyString(mixed $a): void
     {
         Assert::type('', $a);
