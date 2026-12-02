@@ -1,0 +1,2 @@
+rules:
+	- Nepada\PHPStan\Rules\NetteTester\TestCaseMethodRule

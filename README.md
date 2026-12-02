@@ -48,6 +48,14 @@ This extension specifies types of values passed to:
 * `Assert::hasKey()`
 * `Assert::hasNotKey()`
 
+It also reports test methods of `Tester\TestCase` that would fail when the test is run:
+
+* data provider method from `@dataProvider` or `#[DataProvider]` does not exist or is private,
+* data provider file does not exist,
+* test method has required parameters, but no data provider,
+* test method is not public,
+* `#[Throws]` attribute refers to an unknown class, a class that is not `Throwable` or an unknown `E_*` constant.
+
 
 ## Installation
 
@@ -74,4 +82,5 @@ If you don't want to use `phpstan/extension-installer`, include extension.neon i
 ```
 includes:
     - vendor/nepada/phpstan-nette-tester/extension.neon
+    - vendor/nepada/phpstan-nette-tester/rules.neon
 ```
