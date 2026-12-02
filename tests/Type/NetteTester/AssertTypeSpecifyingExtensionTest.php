@@ -35,6 +35,8 @@ class AssertTypeSpecifyingExtensionTest extends TypeInferenceTestCase
     public function dataFileAsserts(): iterable
     {
         yield from self::gatherAssertTypes(__DIR__ . '/Fixtures/Foo.php');
+        yield from self::gatherAssertTypes(__DIR__ . '/Fixtures/AssertException.php');
+        yield from self::gatherAssertTypes(__DIR__ . '/Fixtures/AssertExceptionSubclass.php');
     }
 
     /**

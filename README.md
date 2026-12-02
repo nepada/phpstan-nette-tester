@@ -48,6 +48,14 @@ This extension specifies types of values passed to:
 * `Assert::hasKey()`
 * `Assert::hasNotKey()`
 
+It also narrows the return type of `Assert::exception()` and `Assert::throws()` to the expected exception class, without `null` (a failed assertion terminates the test):
+
+```php
+$e = Assert::exception(fn () => $service->run(), InvalidStateException::class);
+// phpstan knows that $e is InvalidStateException here
+Assert::same('Service is not ready.', $e->getMessage());
+```
+
 
 ## Installation
 

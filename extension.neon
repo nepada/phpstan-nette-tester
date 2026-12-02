@@ -11,3 +11,7 @@ services:
 		type: Nepada\PHPStan\Type\NetteTester\AssertTypeSpecifyingExtension
 		tags:
 			- phpstan.typeSpecifier.staticMethodTypeSpecifyingExtension
+	-
+		type: Nepada\PHPStan\Type\NetteTester\AssertExceptionReturnTypeExtension
+		tags:
+			- phpstan.broker.dynamicStaticMethodReturnTypeExtension

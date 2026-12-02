@@ -17,3 +17,5 @@ parameters:
 
     excludePaths:
         - tests/Type/NetteTester/Fixtures/Foo.php
+        - tests/Type/NetteTester/Fixtures/AssertException.php
+        - tests/Type/NetteTester/Fixtures/AssertExceptionSubclass.php
