@@ -3,6 +3,7 @@
     "type": "phpstan-extension",
     "license": "BSD-3-Clause",
     "description": "PHPStan nette/tester extension",
+    "abandoned": "nette/phpstan-rules",
     "keywords": [
         "phpstan",
         "nette",

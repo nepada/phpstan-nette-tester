@@ -4,6 +4,26 @@
 [![Downloads this Month](https://img.shields.io/packagist/dm/nepada/phpstan-nette-tester.svg)](https://packagist.org/packages/nepada/phpstan-nette-tester)
 [![Latest stable](https://img.shields.io/packagist/v/nepada/phpstan-nette-tester.svg)](https://packagist.org/packages/nepada/phpstan-nette-tester)
 
+> [!WARNING]
+> **This package is abandoned.** Use [nette/phpstan-rules](https://github.com/nette/phpstan-rules) (1.0.11 or newer) instead.
+
+
+## Migration to nette/phpstan-rules
+
+```
+composer remove --dev nepada/phpstan-nette-tester
+composer require --dev nette/phpstan-rules:^1.0.11
+```
+
+If you don't use `phpstan/extension-installer`, replace `vendor/nepada/phpstan-nette-tester/extension.neon` with `vendor/nette/phpstan-rules/extension.neon` in your PHPStan config.
+
+What is different:
+
+* It requires PHP 8.1+ and PHPStan 2.2.6+.
+* `Assert::count()`, `Assert::hasKey()` and `Assert::hasNotKey()` narrow only variables, not properties or results of method calls. Assign the value to a variable first.
+* Code after `Environment::skip()` is unreachable only with nette/tester 2.7+.
+* It covers the whole Nette framework, not just Tester, and enables stricter PHPStan checks, so PHPStan may report new errors. It also replaces `phpstan/phpstan-nette`; don't use both.
+
 
 * [PHPStan](https://github.com/phpstan/phpstan)
 * [nette/tester](https://github.com/nette/tester)
