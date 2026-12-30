@@ -68,7 +68,7 @@ class Foo
         assertType('false', $item);
 
         Assert::type('list', $h);
-        assertType('list', $h);
+        assertSuperType('list', $h); // PHPStan 2.4.0+ describes it as list<mixed>
 
         Assert::type('array', $i);
         assertType('array<mixed, mixed>', $i);
