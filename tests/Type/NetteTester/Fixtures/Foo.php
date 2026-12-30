@@ -5,6 +5,7 @@ namespace NepadaTests\PHPStan\Type\NetteTester\Fixtures;
 
 use Tester\Assert;
 use Tester\Environment;
+use function PHPStan\Testing\assertSuperType;
 use function PHPStan\Testing\assertType;
 use function rand;
 
@@ -53,7 +54,7 @@ class Foo
         assertType('false', $c);
 
         Assert::nan($d);
-        assertType('float', $d);
+        assertSuperType('float', $d); // PHPStan 2.3.6+ narrows it further to NAN
 
         Assert::same('Lorem ipsum', $e);
         assertType("'Lorem ipsum'", $e);
